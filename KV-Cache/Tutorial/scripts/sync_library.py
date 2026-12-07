@@ -16,6 +16,13 @@ with (root / 'catalog.csv').open() as f:
     papers = list(csv.DictReader(f))
 with (root / 'WebResources/catalog.csv').open() as f:
     web = list(csv.DictReader(f))
+with (root / 'annotations.en.csv').open() as f:
+    english = {r['id']: r for r in csv.DictReader(f)}
+with (root / 'references.csv').open() as f:
+    references = {r['id']: r for r in csv.DictReader(f)}
+expected_ids = {r['id'] for r in papers + web}
+if set(english) != expected_ids or set(references) != expected_ids:
+    raise ValueError('English annotations and reference metadata must cover every resource exactly.')
 category_ids = {'01-Foundations':'foundations','02-Systems':'systems','03-Quantization':'quantization','04-Eviction':'eviction','05-Reuse':'reuse'}
 category_names = {'01-Foundations':'01 · 基础原理','02-Systems':'02 · 推理系统','03-Quantization':'03 · 量化','04-Eviction':'04 · 淘汰与压缩','05-Reuse':'05 · 缓存复用'}
 repo_base = 'https://github.com/Dominator-Index/MLSystem/tree/main/KV-Cache/Tutorial/'
@@ -41,5 +48,52 @@ for w in web:
     lines.extend([f"### {w['id']} · {w['title']}", '', f"{w['publisher']} · [原网页]({w['url']}) · [本地导读目录]({rel.as_posix()}/README.md)", '', w['why'], ''])
     resources.append(dict(id=w['id'],kind='web',category=cat,title=w['title'],shortName=w['slug'],venue=w['publisher'],year=None,url=w['url'],why=w['why'],question='',dynamicRef=False,archive=repo_base+quote(rel.as_posix())+'/README.md'))
 (root/'READING_LIST.md').write_text('\n'.join(lines).rstrip()+'\n')
-(args.site/'resources.js').write_text('// Generated from Tutorial/catalog.csv and WebResources/catalog.csv.\nwindow.KV_RESOURCES = '+json.dumps(resources,ensure_ascii=False,indent=2)+';\n')
+reference_lines = ['# KV Cache Lab — References', '',
+    'Numbering matches the tutorial: P01–P22 are papers, W01–W11 are web resources. Titles and author names follow the original sources. Metadata was checked on 2026-12-07. An arXiv submission year is not necessarily a conference publication year. DynamicKV is an ICLR 2027 submission under review.', '']
+bib_entries = ['% KV Cache Lab references. Metadata checked 2026-12-07. UTF-8.\n% P11 is under review, not an accepted ICLR paper.']
+corporate = {'Anonymous authors', 'Hugging Face Transformers contributors', 'vLLM Team', 'vLLM contributors'}
+venues = {'NeurIPS':'Advances in Neural Information Processing Systems',
+          'ICLR':'International Conference on Learning Representations',
+          'ICML':'Proceedings of the 41st International Conference on Machine Learning',
+          'EMNLP':'Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing',
+          'SOSP':'Proceedings of the 29th Symposium on Operating Systems Principles'}
+def bib_escape(value):
+    return str(value).replace('&', r'\&').replace('%', r'\%').replace('_', r'\_')
+for resource in resources:
+    ref = references[resource['id']]
+    en = english[resource['id']]
+    assert ref['authors'] and en['why_en'] and ref['note_en']
+    resource.update(whyEn=en['why_en'], questionEn=en['question_en'],
+                    authors=', '.join(ref['authors'].split(';')), published=ref['published'],
+                    sourceUrl=ref['source_url'], note=ref['note'], noteEn=ref['note_en'], accessed=ref['accessed'])
+    if resource['kind'] == 'web' and ref['published']:
+        resource['year'] = int(ref['published'][:4])
+    date = ref['published'] or resource['year'] or 'n.d.'
+    reference_lines.extend([f"## [{resource['id']}] {resource['title']}", '',
+        f"{resource['authors']}. ({date}). **{resource['title']}**. {resource['venue']}.", '',
+        ref['note_en'], '', f"[Source record]({ref['source_url']}) · [Original {'PDF' if resource['kind']=='paper' else 'webpage'}]({resource['url']}) · Accessed {ref['accessed']}.", ''])
+    under_review = resource['id'] == 'P11'
+    conference = resource['kind'] == 'paper' and resource['venue'] != 'arXiv' and not under_review
+    entry_type = 'unpublished' if under_review else 'inproceedings' if conference else 'misc'
+    fields = {
+        'author': ' and '.join('{' + name + '}' if name in corporate else bib_escape(name) for name in ref['authors'].split(';')),
+        'title': '{' + bib_escape(resource['title']) + '}',
+    }
+    if resource['year'] and not under_review:
+        fields['year'] = str(resource['year'])
+    if conference:
+        fields['booktitle'] = venues[resource['venue'].split(' · ')[0]]
+    elif resource['kind'] == 'web':
+        fields['howpublished'] = resource['venue']
+    fields['url'] = ref['source_url']
+    fields['urldate'] = ref['accessed']
+    fields['note'] = bib_escape(ref['note_en'])
+    if resource['venue'] == 'arXiv':
+        fields['eprint'] = resource['url'].rsplit('/', 1)[-1]
+        fields['archivePrefix'] = 'arXiv'
+    bib_entries.append('@'+entry_type+'{KVLab'+resource['id']+',\n'+',\n'.join('  '+k+' = {'+v+'}' for k,v in fields.items())+'\n}')
+(root/'REFERENCES.md').write_text('\n'.join(reference_lines))
+(args.site/'references.md').write_text('\n'.join(reference_lines))
+(args.site/'references.bib').write_text('\n\n'.join(bib_entries)+'\n')
+(args.site/'resources.js').write_text('// Generated from Tutorial catalogs, annotations.en.csv, and references.csv.\nwindow.KV_RESOURCES = '+json.dumps(resources,ensure_ascii=False,indent=2)+';\n')
 print(f'Generated {len(papers)} paper guides and {len(web)} web-resource entries.')

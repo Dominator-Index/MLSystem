@@ -1,0 +1,34 @@
+id,why_en,question_en
+P01,"The foundations of Q, K, V, causal masks, and multi-head attention. This is the architectural starting point, not a claim that this paper independently invented inference KV caching.",Why can future tokens leave historical representations unchanged?
+P02,Explicitly analyzes the bandwidth cost of repeatedly reading K/V during incremental decoding and proposes shared KV heads.,Why does reducing KV heads save memory bandwidth?
+P03,"Explains the grouping tradeoff between MHA and MQA, and why converting a model requires training.",Why does the memory formula use the number of KV heads rather than Query heads?
+P04,Explains how IO-aware tiled attention reduces intermediate memory traffic. It does not remove the need for persistent K/V during cached decoding.,How does optimizing attention IO differ from compressing the KV cache?
+P05,Introduces paged KV allocation and sharing as the foundation of vLLM's memory management.,"Which memory waste does paging reduce, and which numerical payload remains?"
+P06,"Studies the different outlier structures of K and V, quantizing Keys per channel and Values per token.",Why need K and V not use the same quantization granularity?
+P07,Keeps important tokens at higher precision and other tokens at lower precision. Compare retaining approximations with deleting tokens.,How does low-precision retention differ from irreversible eviction?
+P08,"Studies low-bit long-context caches through outliers, representations, and the point at which quantization is applied.","Why do RoPE, channel distributions, and outliers affect quantization error?"
+P09,Reallocates bits according to channel sensitivity to study how grouping affects the precision budget.,Does every channel deserve the same number of bits?
+P10,Progressively reduces precision while considering Transformer block sensitivity and long-context calibration.,How does a fixed low-bit policy differ from reducing precision as generation progresses?
+P11,Predicts future demand and demotion risk to adjust precision reversibly using a low-bit GPU base and host residuals.,"Where does recovery information come from, and how are host capacity and transfer costs counted?"
+P12,"Combines quantization, eviction, and attention drift as related work on recoverable cache management.","Does recovery rely on full copies, residuals, or recomputation?"
+P13,"Selects historical tokens using accumulated attention and recency, providing an eviction baseline.",Does past importance reliably predict future importance?
+P14,Retains attention sinks and a recent window. Distinguish stable streaming generation from complete long-term memory.,Does unlimited streaming imply remembering the whole history?
+P15,Chooses caching policies from the behavior of individual attention heads.,Why might different heads need different retention rules?
+P16,Selects important K/V using an observation window at the end of the prompt. Study compression during prefill.,Can an observation window represent every subsequent question?
+P17,Distributes the budget across layers to study how information is concentrated through the network.,Does every layer need to retain the same number of historical tokens?
+P18,Learns retention scores at token creation and decays them over time to evict within a capacity limit.,How does a learned retention gate differ from a hand-designed attention score?
+P19,"Combines quantization and eviction based on thought importance, connecting reasoning trajectories to physical block reuse.",Which factors in the memory formula does a hybrid method change?
+P20,"Predicts future demand at prefill time, providing a contrast with ongoing runtime predictions.",How does a one-time prediction differ from DynamicKV's periodic decisions?
+P21,RadixAttention organizes shared prefixes in a tree to support cache reuse across requests.,Why does identical suffix text not guarantee reusable K/V?
+P22,Associates structured memories with KV spans and studies reuse under content updates and adapter switches.,Where is the correctness boundary between arbitrary-span reuse and strict prefix reuse?
+W01,"Understand caching through causal attention. Focus on per-layer K/V, current positions, and attention masks.",
+W02,"Compare dynamic, static, sliding-window, quantized, and offloaded caches. APIs can change across versions.",
+W03,Follow a from-scratch implementation while comparing full-prefix recomputation with incremental computation.,
+W04,"Build visual intuition for decoder-only Transformers, Q/K/V, and autoregressive generation.",
+W05,"Study low-bit caches, a high-precision residual window, and performance tradeoffs. These implementation details are not identical to the original KIVI paper.",
+W06,"Use logical and physical blocks to understand paging, memory fragmentation, and prefix sharing.",
+W07,Study prefix-block hashing and cache identity. Identical text spans do not necessarily imply shareable hidden states.,
+W08,Distinguish prefill from decode parallelism and why a training-oriented attention kernel does not automatically provide efficient decoding.,
+W09,"Use request trees to understand shared prefixes and multi-turn, branching programs.",
+W10,A community introduction to read alongside the official cache documentation.,
+W11,"Practical cache datatypes, scales, and hardware support. Check the documentation for the vLLM version you use.",

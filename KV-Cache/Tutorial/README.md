@@ -2,7 +2,9 @@
 
 交互教程：[KV Cache Lab](https://dominator-index.github.io/tutorials/kv-cache/)
 
-中文正文包含 9 章、6 个交互实验、22 篇论文与 11 篇网页资料。网页适合演示和阅读，Markdown 与 CSV 用来记录来源、分类和维护说明。
+中英文教程包含 9 章、6 个交互实验、22 篇论文与 11 篇网页资料。页首的 **中文 / EN** 开关可以切换正文、图表说明、实验控件与阅读导引，保留当前实验参数和已读记录。网页适合演示和阅读，Markdown 与 CSV 用来记录来源、分类和维护说明。
+
+[中文版](https://dominator-index.github.io/tutorials/kv-cache/?lang=zh) · [English](https://dominator-index.github.io/tutorials/kv-cache/?lang=en) · [完整参考文献](REFERENCES.md) · [BibTeX 下载](https://dominator-index.github.io/tutorials/kv-cache/references.bib)
 
 ## 01 · 学习路线
 
@@ -30,6 +32,9 @@
 - `WebResources/`：11 篇网页的原始 HTML 快照与原创导读
 - [Examples/kv_cache_reference.py](Examples/kv_cache_reference.py)：无外部依赖的两层因果 attention 正确性实验
 - [catalog.csv](catalog.csv)：论文来源和阅读问题
+- [annotations.en.csv](annotations.en.csv)：33 条资料的英文导读与阅读问题
+- [references.csv](references.csv)：作者、原文记录、网页日期、访问日期和版本说明
+- [REFERENCES.md](REFERENCES.md)：与正文编号对应的完整参考文献
 - [scripts/sync_library.py](scripts/sync_library.py)：从 CSV 生成导读与网站资料列表
 - `Site`：本机指向交互教程源码目录的软链接
 
