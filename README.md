@@ -6,6 +6,8 @@
 
 - **[Transformers：Special Tokens与Chat Template](transformers/special_tokens/special_tokens.zh-CN.md)** · [English](transformers/special_tokens/special_tokens.en.md)
 - **[KV Cache：AMS区域化缓存压缩](KV-Cache/NeurIPS2026-AMS/README.md)** · [PDF](KV-Cache/NeurIPS2026-AMS/paper.pdf)
+- **[KV Cache：HeMeR具身智能体结构化缓存复用](KV-Cache/NeurIPS2026-Oral-HeMeR/README.md)** · NeurIPS 2026 Oral · [PDF](KV-Cache/NeurIPS2026-Oral-HeMeR/paper.pdf)
+- **[KV Cache：DynamicKV预测式可逆精度分配](KV-Cache/ICLR2027-UnderReview-DynamicKV/README.md)** · ICLR 2027 在审 · [PDF](KV-Cache/ICLR2027-UnderReview-DynamicKV/paper.pdf)
 
 ## 相关代码库与学习资源
 
@@ -20,7 +22,7 @@
 
 ## 本地布局
 
-仓库实际位于`/usr/data/MLSystem`；工作区`awesome-exploration-rl/ML-Systems`软链接指向整个仓库。
+仓库实际位于`/usr/data/MLSystem`，工作区`awesome-exploration-rl/MLSystem`软链接指向整个仓库。
 
 第三方代码库均保留在`/usr/data`，通过本机软链接访问，不嵌套提交到本仓库。公开入口使用上表的GitHub链接；本机路径映射见`local-links.json`（本地文件）。
 
