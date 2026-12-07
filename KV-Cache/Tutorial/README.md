@@ -8,6 +8,8 @@
 
 独立专题 **02A · Prefill（预填充）**：[打开中英文专题页](https://dominator-index.github.io/tutorials/kv-cache/prefill.html)。包含请求分步演示、分块 prefill 演示、Prefill/Decode 对比、首 token 延迟与显存说明，以及对应参考资料。
 
+图解专题 **01A · Attention share（注意力占比）**：[打开交互图](https://dominator-index.github.io/tutorials/kv-cache/attention-share.html)。从 token 的 softmax 权重计算 region 占比，并用可调分数、时间热力图和折线图解释 DynamicKV Figure 1 中的注意力变化。支持中英文与 SVG 下载。
+
 ## 01 · 学习路线
 
 1. 因果 self-attention、Q/K/V 和历史状态不变性
