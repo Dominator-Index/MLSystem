@@ -6,6 +6,8 @@
 
 [中文版](https://dominator-index.github.io/tutorials/kv-cache/?lang=zh) · [English](https://dominator-index.github.io/tutorials/kv-cache/?lang=en) · [完整参考文献](REFERENCES.md) · [BibTeX 下载](https://dominator-index.github.io/tutorials/kv-cache/references.bib)
 
+独立专题 **02A · Prefill（预填充）**：[打开中英文专题页](https://dominator-index.github.io/tutorials/kv-cache/prefill.html)。包含请求分步演示、分块 prefill 演示、Prefill/Decode 对比、首 token 延迟与显存说明，以及对应参考资料。
+
 ## 01 · 学习路线
 
 1. 因果 self-attention、Q/K/V 和历史状态不变性
