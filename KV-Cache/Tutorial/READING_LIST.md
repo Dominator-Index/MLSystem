@@ -1,6 +1,6 @@
 # KV Cache 阅读清单
 
-论文 PDF 与网页 HTML 快照保存在本地。本页及网页教程提供原文链接和原创导读。会议和年份按已核对的版本记录，arXiv 年份不等于正式录用年份。
+论文 PDF 与网页 HTML 快照保存在本地。本页及网页教程提供原文链接和原创导读。会议和年份按已核对的版本记录，arXiv 条目采用预印本提交年份。
 
 建议第一轮顺序：P01 → P02 → P03 → P05 → P06 → P07 → P10 → P11。
 
@@ -10,7 +10,7 @@
 
 **Attention Is All You Need**
 
-Q、K、V、因果掩码和多头注意力的基础。这里将它作为架构源头，不宣称它单独发明了推理 KV Cache。
+Q、K、V、因果掩码和多头注意力的架构基础，是理解 KV Cache 的起点。
 
 **阅读问题：** 为什么未来 token 不会改变历史位置的表示？
 
@@ -32,7 +32,7 @@ Q、K、V、因果掩码和多头注意力的基础。这里将它作为架构�
 
 理解 MHA 与 MQA 之间的分组折中，以及模型转换需要训练。
 
-**阅读问题：** 显存公式里为什么用 KV 头数而不是 Query 头数？
+**阅读问题：** 显存占用为什么随 KV 头数变化？
 
 [原文 PDF](https://aclanthology.org/2023.emnlp-main.298.pdf) · [归档导读](Papers/01-Foundations/P03-EMNLP2023-GQA/README.md) · DynamicKV 参考文献
 
@@ -220,7 +220,7 @@ Q、K、V、因果掩码和多头注意力的基础。这里将它作为架构�
 
 RadixAttention 将共享前缀组织成树，支持多请求缓存复用。
 
-**阅读问题：** 为什么一样的后缀文本不保证可以直接复用 KV？
+**阅读问题：** 复用 KV 时，前缀上下文需要满足什么条件？
 
 [原文 PDF](https://arxiv.org/pdf/2312.07104) · [归档导读](Papers/05-Reuse/P21-NeurIPS2024-SGLang/README.md)
 
@@ -264,7 +264,7 @@ Jay Alammar · [原网页](https://jalammar.github.io/illustrated-gpt2/) · [本
 
 Hugging Face Blog · [原网页](https://huggingface.co/blog/kv-cache-quantization) · [本地导读目录](WebResources/02-Quantization/W05-HuggingFace-KV-Quantization/README.md)
 
-从工程角度理解低比特缓存、残留高精度窗口及性能取舍。其实现细节不等同于 KIVI 原论文。
+从工程角度理解低比特缓存、残留高精度窗口及性能取舍，可结合 KIVI 原论文比较量化粒度和实现方式。
 
 ### W06 · vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention
 
@@ -276,13 +276,13 @@ vLLM · [原网页](https://vllm.ai/blog/2023-06-20-vllm) · [本地导读目录
 
 vLLM Docs · [原网页](https://docs.vllm.ai/en/latest/design/prefix_caching/) · [本地导读目录](WebResources/03-Systems/W07-vLLM-Prefix-Caching/README.md)
 
-阅读前缀块哈希和缓存身份条件。相同文本片段不等于可直接共享隐藏状态。
+阅读前缀块哈希和缓存身份条件，理解上下文如何影响可共享的隐藏状态。
 
 ### W08 · Flash-Decoding for long-context inference
 
 PyTorch · [原网页](https://pytorch.org/blog/flash-decoding/) · [本地导读目录](WebResources/03-Systems/W08-PyTorch-Flash-Decoding/README.md)
 
-区分 prefill 与 decode 的并行性，理解为何训练用 attention 内核不能直接保证解码效率。
+比较 prefill 与 decode 的并行性，理解解码阶段对 attention 内核的需求。
 
 ### W09 · Fast and Expressive LLM Inference with RadixAttention and SGLang
 

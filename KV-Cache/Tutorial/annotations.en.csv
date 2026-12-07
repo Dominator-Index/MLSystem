@@ -1,8 +1,8 @@
 id,why_en,question_en
-P01,"The foundations of Q, K, V, causal masks, and multi-head attention. This is the architectural starting point, not a claim that this paper independently invented inference KV caching.",Why can future tokens leave historical representations unchanged?
+P01,"The architectural foundations of Q, K, V, causal masks, and multi-head attention provide a starting point for understanding KV caching.",Why can future tokens leave historical representations unchanged?
 P02,Explicitly analyzes the bandwidth cost of repeatedly reading K/V during incremental decoding and proposes shared KV heads.,Why does reducing KV heads save memory bandwidth?
-P03,"Explains the grouping tradeoff between MHA and MQA, and why converting a model requires training.",Why does the memory formula use the number of KV heads rather than Query heads?
-P04,Explains how IO-aware tiled attention reduces intermediate memory traffic. It does not remove the need for persistent K/V during cached decoding.,How does optimizing attention IO differ from compressing the KV cache?
+P03,"Explains the grouping tradeoff between MHA and MQA, and why converting a model requires training.",Why does memory usage scale with the number of KV heads?
+P04,Explains how IO-aware tiled attention reduces intermediate memory traffic. Cached decoding retains historical K/V across steps.,How does optimizing attention IO differ from compressing the KV cache?
 P05,Introduces paged KV allocation and sharing as the foundation of vLLM's memory management.,"Which memory waste does paging reduce, and which numerical payload remains?"
 P06,"Studies the different outlier structures of K and V, quantizing Keys per channel and Values per token.",Why need K and V not use the same quantization granularity?
 P07,Keeps important tokens at higher precision and other tokens at lower precision. Compare retaining approximations with deleting tokens.,How does low-precision retention differ from irreversible eviction?
@@ -19,16 +19,16 @@ P17,Distributes the budget across layers to study how information is concentrate
 P18,Learns retention scores at token creation and decays them over time to evict within a capacity limit.,How does a learned retention gate differ from a hand-designed attention score?
 P19,"Combines quantization and eviction based on thought importance, connecting reasoning trajectories to physical block reuse.",Which factors in the memory formula does a hybrid method change?
 P20,"Predicts future demand at prefill time, providing a contrast with ongoing runtime predictions.",How does a one-time prediction differ from DynamicKV's periodic decisions?
-P21,RadixAttention organizes shared prefixes in a tree to support cache reuse across requests.,Why does identical suffix text not guarantee reusable K/V?
+P21,RadixAttention organizes shared prefixes in a tree to support cache reuse across requests.,Which prefix-context conditions must hold for K/V reuse?
 P22,Associates structured memories with KV spans and studies reuse under content updates and adapter switches.,Where is the correctness boundary between arbitrary-span reuse and strict prefix reuse?
 W01,"Understand caching through causal attention. Focus on per-layer K/V, current positions, and attention masks.",
 W02,"Compare dynamic, static, sliding-window, quantized, and offloaded caches. APIs can change across versions.",
 W03,Follow a from-scratch implementation while comparing full-prefix recomputation with incremental computation.,
 W04,"Build visual intuition for decoder-only Transformers, Q/K/V, and autoregressive generation.",
-W05,"Study low-bit caches, a high-precision residual window, and performance tradeoffs. These implementation details are not identical to the original KIVI paper.",
+W05,"Study low-bit caches, a high-precision residual window, and performance tradeoffs. Compare the quantization granularity and implementation with the original KIVI paper.",
 W06,"Use logical and physical blocks to understand paging, memory fragmentation, and prefix sharing.",
-W07,Study prefix-block hashing and cache identity. Identical text spans do not necessarily imply shareable hidden states.,
-W08,Distinguish prefill from decode parallelism and why a training-oriented attention kernel does not automatically provide efficient decoding.,
+W07,Study prefix-block hashing and cache identity to understand how context affects shareable hidden states.,
+W08,Compare parallelism in prefill and decode to understand the attention-kernel requirements of decoding.,
 W09,"Use request trees to understand shared prefixes and multi-turn, branching programs.",
 W10,A community introduction to read alongside the official cache documentation.,
 W11,"Practical cache datatypes, scales, and hardware support. Check the documentation for the vLLM version you use.",

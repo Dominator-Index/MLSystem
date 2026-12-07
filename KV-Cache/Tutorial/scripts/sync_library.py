@@ -27,7 +27,7 @@ category_ids = {'01-Foundations':'foundations','02-Systems':'systems','03-Quanti
 category_names = {'01-Foundations':'01 · 基础原理','02-Systems':'02 · 推理系统','03-Quantization':'03 · 量化','04-Eviction':'04 · 淘汰与压缩','05-Reuse':'05 · 缓存复用'}
 repo_base = 'https://github.com/Dominator-Index/MLSystem/tree/main/KV-Cache/Tutorial/'
 resources = []
-lines = ['# KV Cache 阅读清单', '', '论文 PDF 与网页 HTML 快照保存在本地。本页及网页教程提供原文链接和原创导读。会议和年份按已核对的版本记录，arXiv 年份不等于正式录用年份。', '', '建议第一轮顺序：P01 → P02 → P03 → P05 → P06 → P07 → P10 → P11。', '']
+lines = ['# KV Cache 阅读清单', '', '论文 PDF 与网页 HTML 快照保存在本地。本页及网页教程提供原文链接和原创导读。会议和年份按已核对的版本记录，arXiv 条目采用预印本提交年份。', '', '建议第一轮顺序：P01 → P02 → P03 → P05 → P06 → P07 → P10 → P11。', '']
 for cat, label in category_names.items():
     lines.extend(['## '+label, ''])
     for p in (x for x in papers if x['category'] == cat):
@@ -49,8 +49,8 @@ for w in web:
     resources.append(dict(id=w['id'],kind='web',category=cat,title=w['title'],shortName=w['slug'],venue=w['publisher'],year=None,url=w['url'],why=w['why'],question='',dynamicRef=False,archive=repo_base+quote(rel.as_posix())+'/README.md'))
 (root/'READING_LIST.md').write_text('\n'.join(lines).rstrip()+'\n')
 reference_lines = ['# KV Cache Lab — References', '',
-    'Numbering matches the tutorial: P01–P22 are papers, W01–W11 are web resources. Titles and author names follow the original sources. Metadata was checked on 2026-12-07. An arXiv submission year is not necessarily a conference publication year. DynamicKV is an ICLR 2027 submission under review.', '']
-bib_entries = ['% KV Cache Lab references. Metadata checked 2026-12-07. UTF-8.\n% P11 is under review, not an accepted ICLR paper.']
+    'Numbering matches the tutorial: P01–P22 are papers, W01–W11 are web resources. Titles and author names follow the original sources. Metadata was checked on 2026-12-07. arXiv entries record preprint submission years, and conference entries record the corresponding conference years. DynamicKV is an ICLR 2027 submission under review.', '']
+bib_entries = ['% KV Cache Lab references. Metadata checked 2026-12-07. UTF-8.\n% P11 is a submission to ICLR 2027 under double-blind review.']
 corporate = {'Anonymous authors', 'Hugging Face Transformers contributors', 'vLLM Team', 'vLLM contributors'}
 venues = {'NeurIPS':'Advances in Neural Information Processing Systems',
           'ICLR':'International Conference on Learning Representations',
