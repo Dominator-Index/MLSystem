@@ -4,6 +4,7 @@
 
 ## 本仓库资料
 
+- **[KV Cache 分类索引](KV-Cache/README.md)** · [DynamicKV baseline 与归档](KV-Cache/BASELINE_ARCHIVE.md) · [Speculative KV 可行性草案](KV-Cache/Speculative-KV/README.md)
 - **[Transformers：Special Tokens与Chat Template](transformers/special_tokens/special_tokens.zh-CN.md)** · [English](transformers/special_tokens/special_tokens.en.md)
 - **[KV Cache：AMS区域化缓存压缩](KV-Cache/NeurIPS2026-AMS/README.md)** · [PDF](KV-Cache/NeurIPS2026-AMS/paper.pdf)
 - **[KV Cache：HeMeR具身智能体结构化缓存复用](KV-Cache/NeurIPS2026-Oral-HeMeR/README.md)** · NeurIPS 2026 Oral · [PDF](KV-Cache/NeurIPS2026-Oral-HeMeR/paper.pdf)
