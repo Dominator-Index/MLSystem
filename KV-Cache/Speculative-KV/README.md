@@ -10,6 +10,8 @@ Attention share 突然升高，表示当前 Query 对某段历史分配了更多
 
 建议先用 **CPU 内存保存高精度副本或残差**，验证逐层恢复。NVMe 可以作为后续冷数据层。把当前层恢复的延迟交给下一层掩盖，需要显式处理依赖和回滚。
 
+**优先阅读补充：[SpeCache · ICML 2025](../ICML2025-SpeCache/README.md)**。它已研究低精度常驻、主机高精度 KV 与投机预取，应纳入核心对照。当前步检查与局部修复的额外价值，需要在这个已有框架上验证。
+
 ## 02 与 DynamicKV 的关系
 
 [DynamicKV 原文](https://openreview.net/pdf?id=ReOTai8HD3)的 §4.1–4.6 将历史上下文组织为区域，在决策边界预测下一时间区间的需求与降精度风险，再选择需要加载残差的区域。区间内保持已选精度配置。原文与归档说明见[本地阅读入口](../ICLR2027-UnderReview-DynamicKV/README.md)。
@@ -176,6 +178,7 @@ $T_{\mathrm{overlap}}$ 只计真正能独立推进的计算。模型尚未表示
 | [KIVI · ICML 2024](../ICML2024-KIVI/README.md) | 低比特缓存的基础对照 | 更好的静态量化是否已经足够 |
 | [MiKV · arXiv 2024](../arXiv2024-MiKV/README.md) | 根据重要性分配精度 | 同显存预算下，运行时恢复是否有额外收益 |
 | [PM-KVQ · ICLR 2026](../ICLR2026-PM-KVQ/README.md) | 随生成过程调整精度 | 历史区域重新被访问时的行为 |
+| [SpeCache · ICML 2025](../ICML2025-SpeCache/README.md) | 低精度 GPU 副本、CPU 原始 KV 与下一步预取 | 当前步修复能否有效补救预取遗漏 |
 | [DynamicKV · ICLR 2027 在审](../ICLR2027-UnderReview-DynamicKV/README.md) | 预测需求与风险，主机残差可逆恢复 | 即时检查能否覆盖预测遗漏，能否与预取结合 |
 | [QEvict · arXiv 2026](../Tutorial/Papers/03-Quantization/P12-arXiv2026-QEvict/README.md) | 基于观测到的累计注意力调整缓存层级 | 各层级保留什么信息，迁移后实际恢复到什么精度 |
 | [InfiniGen · OSDI 2024](https://www.usenix.org/conference/osdi24/presentation/lee) | 跨层推测与主机 KV 预取 | 可重叠时间和预取误差 |
@@ -208,6 +211,7 @@ $T_{\mathrm{overlap}}$ 只计真正能独立推进的计算。模型尚未表示
 | 静态 K4/V4、K8/V4 | 检查动态恢复相对静态配置的收益 |
 | KIVI、MiKV、PM-KVQ | 对齐 DynamicKV 的直接 baseline |
 | DynamicKV | 比较预测式可逆分配，有实现条件时复现 |
+| SpeCache | 核心对照，测量即时检查和修复相对提前预取的增益 |
 | 仅 attention 突增触发 | 检验用户最初的机制 |
 | 误差检查与局部恢复 | 检验可靠触发和修复的收益 |
 | 预测预取 + 运行时恢复 | 检验两类策略能否互补 |
@@ -236,5 +240,6 @@ $T_{\mathrm{overlap}}$ 只计真正能独立推进的计算。模型尚未表示
 5. Hanshi Sun et al. [ShadowKV: KV Cache in Shadows for High-Throughput Long-Context LLM Inference](https://bytedance-seed.github.io/ShadowKV/)，项目页面与论文入口。
 6. [QEvict: Recoverable Quantized KV Eviction for Attention-Drift-Robust Long-Context Decoding](https://arxiv.org/abs/2608.05326)，arXiv 2026。[本地归档](../Tutorial/Papers/03-Quantization/P12-arXiv2026-QEvict/README.md)
 7. [CUDA C++ Best Practices Guide：Asynchronous and Overlapping Transfers with Computation](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#asynchronous-and-overlapping-transfers-with-computation)。
+8. Shibo Jie et al. [SpeCache: Speculative Key-Value Caching for Efficient Generation of LLMs](https://proceedings.mlr.press/v267/jie25a.html)，ICML 2025。[本地归档](../ICML2025-SpeCache/README.md)
 
 [返回 KV Cache 索引](../README.md)

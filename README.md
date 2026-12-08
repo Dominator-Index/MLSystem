@@ -9,6 +9,7 @@
 - **[KV Cache：AMS区域化缓存压缩](KV-Cache/NeurIPS2026-AMS/README.md)** · [PDF](KV-Cache/NeurIPS2026-AMS/paper.pdf)
 - **[KV Cache：HeMeR具身智能体结构化缓存复用](KV-Cache/NeurIPS2026-Oral-HeMeR/README.md)** · NeurIPS 2026 Oral · [PDF](KV-Cache/NeurIPS2026-Oral-HeMeR/paper.pdf)
 - **[KV Cache：DynamicKV预测式可逆精度分配](KV-Cache/ICLR2027-UnderReview-DynamicKV/README.md)** · ICLR 2027 在审 · [PDF](KV-Cache/ICLR2027-UnderReview-DynamicKV/paper.pdf)
+- **[KV Cache：SpeCache投机预取](KV-Cache/ICML2025-SpeCache/README.md)** · ICML 2025 Poster · [正式版 PDF](https://raw.githubusercontent.com/mlresearch/v267/main/assets/jie25a/jie25a.pdf)
 
 - **[KV Cache Tutorial：交互实验与分类阅读](KV-Cache/Tutorial/README.md)** · [在线教程](https://dominator-index.github.io/tutorials/kv-cache/) · [22 篇论文与 11 篇网页资料](KV-Cache/Tutorial/READING_LIST.md)
 

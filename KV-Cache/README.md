@@ -53,4 +53,8 @@ KIVI 的标题包含“2bit”，这里仍按 DynamicKV 实际采用的 4/4 配�
 - [AMS · NeurIPS 2026](NeurIPS2026-AMS/README.md)
 - [HeMeR · NeurIPS 2026 Oral](NeurIPS2026-Oral-HeMeR/README.md)
 
+## 05 卸载与投机预取
+
+- [SpeCache · ICML 2025 Poster](ICML2025-SpeCache/README.md)：GPU 低精度副本、CPU 原始 KV 与下一步高精度预取。与 Speculative KV 草案直接相关。
+
 整理日期：2026-12-08。
