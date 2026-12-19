@@ -7,6 +7,9 @@
 - [KV Cache Tutorial：分类阅读与交互实验](Tutorial/README.md) · [在线中英文教程](https://dominator-index.github.io/tutorials/kv-cache/)
 - [Attention share：从 token 权重到区域占比](https://dominator-index.github.io/tutorials/kv-cache/attention-share.html)
 - [Speculative KV：低比特常驻、运行时校验与按需恢复的可行性](Speculative-KV/README.md)。研究草案，包含执行流程、公式、相关工作和实验计划。
+- [01 · KV Cache 量化中的零空间与 K/V 联合补偿](Null-Space-KV/01-Null-Space-KV-Quantization.md) · 等价表示、离散舍入与未来 Query 验证。
+- [研究构想 01 · 共享前缀时，每个请求都少读 KV，整批能少读多少？](BrainStorm/01-Shared-Prefix-KV-Quantization.md)
+- [研究构想 02 · SparDA 用一个 Forecast 代替多个 Query，丢掉了什么？](BrainStorm/02-SparDA-Prefetch-Bottleneck.md)
 
 ## 02 DynamicKV 的直接实验 baseline
 
@@ -57,4 +60,13 @@ KIVI 的标题包含“2bit”，这里仍按 DynamicKV 实际采用的 4/4 配�
 
 - [SpeCache · ICML 2025 Poster](ICML2025-SpeCache/README.md)：GPU 低精度副本、CPU 原始 KV 与下一步高精度预取。与 Speculative KV 草案直接相关。
 
-整理日期：2026-12-08。
+## 06 稀疏注意力与 KV 异步选择
+
+| 论文 | 选择依据 | 主要优化 |
+|---|---|---|
+| [InfLLM · NeurIPS 2024](NeurIPS2024-InfLLM/README.md) | 用代表 Key 检索窗口外的历史块 | 免训练长上下文外推与 CPU/GPU 分层缓存 |
+| [InfLLM-V2 · ICLR 2026](ICLR2026-InfLLM-V2/README.md) | 当前层按 Query 选块 | 稠密与块稀疏切换，减少长序列 KV 读取 |
+| [SparDA · NeurIPS 2026](NeurIPS2026-SparDA/README.md) | 下一层需要的 KV 块 | 从 CPU 预取到 GPU |
+| [AsyncSpade · ICML 2026](ICML2026-AsyncSpade/README.md) | 下一解码步的 Query | 按 token 筛选历史 KV |
+
+更新日期 2026-12-17。
