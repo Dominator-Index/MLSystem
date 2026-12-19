@@ -12,3 +12,10 @@
 # Keep JSON metadata and experiment records local.
 *.json
 *.jsonl
+
+# Generated training checkpoints and process logs
+/Distributed-System/**/*.pt
+/Distributed-System/**/*.pth
+/Distributed-System/**/*.log
+/Distributed-System/**/*.pid
+/Distributed-System/**/pids
