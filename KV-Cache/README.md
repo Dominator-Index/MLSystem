@@ -4,6 +4,8 @@
 
 ## 01 教程与研究笔记
 
+- [System-Aware KV Cache Optimization · ACL 2026 Findings](ACL2026-SystemAwareKVCache/README.md)：按时间、空间、结构三个维度整理 KV 系统优化；[配套资料仓库](https://github.com/jjiantong/Awesome-KV-Cache-Optimization)。
+
 - [KV Cache Tutorial：分类阅读与交互实验](Tutorial/README.md) · [在线中英文教程](https://dominator-index.github.io/tutorials/kv-cache/)
 - [Attention share：从 token 权重到区域占比](https://dominator-index.github.io/tutorials/kv-cache/attention-share.html)
 - [Speculative KV：低比特常驻、运行时校验与按需恢复的可行性](Speculative-KV/README.md)。研究草案，包含执行流程、公式、相关工作和实验计划。
