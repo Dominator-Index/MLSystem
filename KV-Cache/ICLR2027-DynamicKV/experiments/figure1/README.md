@@ -76,7 +76,10 @@ CUDA_VISIBLE_DEVICES=2 python run.py \
 - `attention.png`、`attention.pdf`：热力图及固定区域曲线。
 - `settings.md`、`run.log`：参数和运行状态。
 
-本机运行目录：`/usr/data/kv-cache-resources/experiments/dynamickv-figure1/`。
+本机运行目录：`/usr/data/kv-cache-resources/experiments/dynamickv-figure1/`。代码目录中的 [results](results) 是指向该目录的软链接，可以直接查看两条实验的图和日志。
+
+- [AIME24 I-15 图](results/aime24-I-15/attention.png) · [PDF](results/aime24-I-15/attention.pdf)
+- 第二条实验目录：[AIME24 II-14](results/aime24-II-14)
 
 ## 5. 验证与状态
 
