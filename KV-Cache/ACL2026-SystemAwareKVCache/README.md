@@ -2,7 +2,7 @@
 
 - 会议：**ACL 2026 Findings**，正式发表，页码 38450–38476。
 - 作者：Jiantong Jiang、Peiyu Yang、Rui Zhang、Feng Liu。
-- [论文 PDF](paper.pdf) · [ACL Anthology](https://aclanthology.org/2026.findings-acl.1916/) · [arXiv](https://arxiv.org/abs/2607.08057) · [BibTeX](citation.bib)
+- [论文 PDF](paper.pdf) · [ACL Anthology](https://aclanthology.org/2026.findings-acl.1916/) · [arXiv](https://arxiv.org/abs/2607.08057)
 - [配套资料仓库](https://github.com/jjiantong/Awesome-KV-Cache-Optimization) · [本地仓库](../Awesome-KV-Cache-Optimization/README.md)
 
 ## 01 这篇综述研究什么
@@ -29,4 +29,4 @@
 
 会议、作者和出版信息依据 ACL Anthology 正式记录；分类说明依据论文摘要与配套仓库 README。本说明是归档导读，未逐篇核验综述所引用方法的实验结论。
 
-归档日期：2026-12-19。PDF 来自 ACL Anthology，随本目录提交到 Git；下载记录、文件大小、SHA-256 和 PDF 校验结果保存在本地 `manifest.jsonl` 与 `download_summary.json`。
+归档日期：2026-12-19。PDF 来自 ACL Anthology，已通过 PDF 格式与标题校验，随本目录提交到 Git。
