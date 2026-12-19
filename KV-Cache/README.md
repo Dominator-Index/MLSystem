@@ -13,14 +13,14 @@
 
 ## 02 DynamicKV 的直接实验 baseline
 
-依据 [DynamicKV](ICLR2027-UnderReview-DynamicKV/README.md) PDF 的 §5.1（第 7 页）与 Figure 4（第 8 页）。论文直接比较 **KIVI、MiKV、PM-KVQ**，并使用 Full KV 作为参考条件。
+依据 [DynamicKV](ICLR2027-DynamicKV/README.md) PDF 的 §5.1（第 7 页）与 Figure 4（第 8 页）。论文直接比较 **KIVI、MiKV、PM-KVQ**，并使用 Full KV 作为参考条件。
 
 | 方法与阅读笔记 | 会议或版本 | 核心思路 | DynamicKV 中的实验标记 | GPU KV 占用，相对 BF16 |
 |---|---|---|---|---|
 | [KIVI](ICML2024-KIVI/README.md) | ICML 2024 | K 按通道、V 按 token 量化 | 4/4 | 26.6% |
 | [MiKV](arXiv2024-MiKV/README.md) | arXiv 2024 | 根据 token 重要性保留不同精度 | 4/16，混合精度 | 41.3% |
 | [PM-KVQ](ICLR2026-PM-KVQ/README.md) | ICLR 2026 | 随生成过程逐步调整混合精度 | 4/4 | 26.6% |
-| [DynamicKV](ICLR2027-UnderReview-DynamicKV/README.md) | ICLR 2027，在审 | 预测需求与降精度风险，可逆加载残差 | 低比特基础表示与残差恢复 | 28.3% |
+| [DynamicKV](ICLR2027-DynamicKV/README.md) | ICLR 2027，已录用 | 预测需求与降精度风险，可逆加载残差 | 低比特基础表示与残差恢复 | 28.3% |
 | Full KV | 参考条件 | 完整 BF16 KV Cache | BF16 | 100% |
 
 这些百分比是 DynamicKV 所报告设置下的 **GPU KV 存储占用**，具体定义见原文。数值会随配置改变，不能直接当作包含模型权重、临时缓冲和 CPU 副本的总内存比例。主表各方法的预算也有差异，复现实验时需要另做同预算比较。
@@ -29,7 +29,7 @@ KIVI 的标题包含“2bit”，这里仍按 DynamicKV 实际采用的 4/4 配�
 
 建议阅读顺序为 **KIVI → MiKV → PM-KVQ → DynamicKV**，依次理解量化粒度、重要性分配、时间变化和可逆恢复。
 
-三篇 baseline 的原生 PDF 均已保存在本地各目录的 `paper.pdf`，复用了 Tutorial 中已校验的归档，原文件保留。PDF 按本次归档约定保留在本地，Git 同步阅读笔记与来源。完整记录见 [归档校验报告](BASELINE_ARCHIVE.md) 和 [CSV 清单](dynamickv-baselines.csv)。
+三篇 baseline 的原生 PDF 均已保存在本地各目录的 `paper.pdf`，复用了 Tutorial 中已校验的归档，原文件保留。PDF、阅读笔记与来源一同同步到 Git。完整记录见 [归档校验报告](BASELINE_ARCHIVE.md) 和 [CSV 清单](dynamickv-baselines.csv)。
 
 ## 03 DynamicKV 引用的其他优化方法
 

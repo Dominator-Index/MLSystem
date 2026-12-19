@@ -1,5 +1,4 @@
-# Reading PDFs and original web snapshots remain local.
-Papers/**/paper.pdf
+# Original web snapshots remain local; paper PDFs are versioned.
 WebResources/**/source.html
 Site
 __pycache__/

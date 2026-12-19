@@ -36,7 +36,7 @@ for cat, label in category_names.items():
         folder.mkdir(parents=True, exist_ok=True)
         cited = p['dynamic_ref'].lower() == 'true'
         lines.extend([f"### {p['id']} · {p['slug']}", '', f"**{p['title']}**", '', p['why'], '', '**阅读问题：** '+p['question'], '', f"[原文 PDF]({p['url']}) · [归档导读]({rel.as_posix()}/README.md)" + (' · DynamicKV 参考文献' if cited else ''), ''])
-        guide = f"# {p['id']} · {p['title']}\n\n会议或版本：{p['venue']} {p['year']}\n\n[原文 PDF]({p['url']})\n\n## 为什么读\n\n{p['why']}\n\n## 带着这个问题读\n\n{p['question']}\n\n## 本地归档\n\nPDF 保存在本目录的 `paper.pdf`，不随本次教程导读发布到 GitHub。下载日期为 2026-12-07。大小、SHA-256、页数校验及标题匹配结果见 `Papers/manifest.jsonl` 与 `Papers/download_summary.json`，这两个元数据文件按仓库约定只保留在本地。\n\n" + ('本篇出现在所归档 DynamicKV 稿件的参考文献中。\n' if cited else '')
+        guide = f"# {p['id']} · {p['title']}\n\n会议或版本：{p['venue']} {p['year']}\n\n[原文 PDF]({p['url']})\n\n## 为什么读\n\n{p['why']}\n\n## 带着这个问题读\n\n{p['question']}\n\n## 本地归档\n\nPDF 保存在本目录的 [`paper.pdf`](paper.pdf)，随导读一同提交到 GitHub。下载日期为 2026-12-07。大小、SHA-256、页数校验及标题匹配结果见 `Papers/manifest.jsonl` 与 `Papers/download_summary.json`，这两个元数据文件按仓库约定只保留在本地。\n\n" + ('本篇出现在所归档 DynamicKV 稿件的参考文献中。\n' if cited else '')
         if p['id'] in ['P11','P22']:
             guide += '\n原文来自先前核对的 OpenReview 对应公开镜像。本次复制已有有效 PDF，详细镜像来源保留在本地 manifest。\n'
         (folder/'README.md').write_text(guide.rstrip()+'\n')
@@ -49,8 +49,8 @@ for w in web:
     resources.append(dict(id=w['id'],kind='web',category=cat,title=w['title'],shortName=w['slug'],venue=w['publisher'],year=None,url=w['url'],why=w['why'],question='',dynamicRef=False,archive=repo_base+quote(rel.as_posix())+'/README.md'))
 (root/'READING_LIST.md').write_text('\n'.join(lines).rstrip()+'\n')
 reference_lines = ['# KV Cache Lab — References', '',
-    'Numbering matches the tutorial: P01–P22 are papers, W01–W11 are web resources. Titles and author names follow the original sources. Metadata was checked on 2026-12-07. arXiv entries record preprint submission years, and conference entries record the corresponding conference years. DynamicKV is an ICLR 2027 submission under review.', '']
-bib_entries = ['% KV Cache Lab references. Metadata checked 2026-12-07. UTF-8.\n% P11 is a submission to ICLR 2027 under double-blind review.']
+    'Numbering matches the tutorial: P01–P22 are papers, W01–W11 are web resources. Titles and author names follow the original sources. Metadata was checked on 2026-12-07. arXiv entries record preprint submission years, and conference entries record the corresponding conference years. DynamicKV was accepted to ICLR 2027 (confirmed by the repository maintainer on 2026-12-19); the archived PDF remains the anonymous review version.', '']
+bib_entries = ['% KV Cache Lab references. Metadata checked 2026-12-07. UTF-8.\n% P11 was accepted to ICLR 2027; the archived PDF remains the anonymous review version.']
 corporate = {'Anonymous authors', 'Hugging Face Transformers contributors', 'vLLM Team', 'vLLM contributors'}
 venues = {'NeurIPS':'Advances in Neural Information Processing Systems',
           'ICLR':'International Conference on Learning Representations',
@@ -72,14 +72,13 @@ for resource in resources:
     reference_lines.extend([f"## [{resource['id']}] {resource['title']}", '',
         f"{resource['authors']}. ({date}). **{resource['title']}**. {resource['venue']}.", '',
         ref['note_en'], '', f"[Source record]({ref['source_url']}) · [Original {'PDF' if resource['kind']=='paper' else 'webpage'}]({resource['url']}) · Accessed {ref['accessed']}.", ''])
-    under_review = resource['id'] == 'P11'
-    conference = resource['kind'] == 'paper' and resource['venue'] != 'arXiv' and not under_review
-    entry_type = 'unpublished' if under_review else 'inproceedings' if conference else 'misc'
+    conference = resource['kind'] == 'paper' and resource['venue'] != 'arXiv'
+    entry_type = 'inproceedings' if conference else 'misc'
     fields = {
         'author': ' and '.join('{' + name + '}' if name in corporate else bib_escape(name) for name in ref['authors'].split(';')),
         'title': '{' + bib_escape(resource['title']) + '}',
     }
-    if resource['year'] and not under_review:
+    if resource['year']:
         fields['year'] = str(resource['year'])
     if conference:
         fields['booktitle'] = venues[resource['venue'].split(' · ')[0]]

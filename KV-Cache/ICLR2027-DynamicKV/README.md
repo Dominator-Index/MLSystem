@@ -2,7 +2,7 @@
 
 **DynamicKV: Predictive and Reversible KV-Cache Precision Allocation for Agentic LLM Inference**
 
-- 会议：**ICLR 2027，在审稿件**，以本次下载的 PDF 首页标注为准。
+- 会议：**ICLR 2027，已录用**（录用状态由仓库维护者于 2026-12-19 确认；当前归档 PDF 仍为匿名评审版本）。
 - 作者：匿名，双盲评审版本。
 - 本地论文：[paper.pdf](paper.pdf)，18 页，包含附录。
 - 方向：LLM Agent 推理、KV Cache 量化、动态混合精度、CPU/GPU 内存管理。

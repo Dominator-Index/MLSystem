@@ -14,7 +14,7 @@ Attention share 突然升高，表示当前 Query 对某段历史分配了更多
 
 ## 02 与 DynamicKV 的关系
 
-[DynamicKV 原文](https://openreview.net/pdf?id=ReOTai8HD3)的 §4.1–4.6 将历史上下文组织为区域，在决策边界预测下一时间区间的需求与降精度风险，再选择需要加载残差的区域。区间内保持已选精度配置。原文与归档说明见[本地阅读入口](../ICLR2027-UnderReview-DynamicKV/README.md)。
+[DynamicKV 原文](https://openreview.net/pdf?id=ReOTai8HD3)的 §4.1–4.6 将历史上下文组织为区域，在决策边界预测下一时间区间的需求与降精度风险，再选择需要加载残差的区域。区间内保持已选精度配置。原文与归档说明见[本地阅读入口](../ICLR2027-DynamicKV/README.md)。
 
 | 维度 | DynamicKV | 本文拟研究的方案 |
 |---|---|---|
@@ -179,7 +179,7 @@ $T_{\mathrm{overlap}}$ 只计真正能独立推进的计算。模型尚未表示
 | [MiKV · arXiv 2024](../arXiv2024-MiKV/README.md) | 根据重要性分配精度 | 同显存预算下，运行时恢复是否有额外收益 |
 | [PM-KVQ · ICLR 2026](../ICLR2026-PM-KVQ/README.md) | 随生成过程调整精度 | 历史区域重新被访问时的行为 |
 | [SpeCache · ICML 2025](../ICML2025-SpeCache/README.md) | 低精度 GPU 副本、CPU 原始 KV 与下一步预取 | 当前步修复能否有效补救预取遗漏 |
-| [DynamicKV · ICLR 2027 在审](../ICLR2027-UnderReview-DynamicKV/README.md) | 预测需求与风险，主机残差可逆恢复 | 即时检查能否覆盖预测遗漏，能否与预取结合 |
+| [DynamicKV · ICLR 2027 已录用](../ICLR2027-DynamicKV/README.md) | 预测需求与风险，主机残差可逆恢复 | 即时检查能否覆盖预测遗漏，能否与预取结合 |
 | [QEvict · arXiv 2026](../Tutorial/Papers/03-Quantization/P12-arXiv2026-QEvict/README.md) | 基于观测到的累计注意力调整缓存层级 | 各层级保留什么信息，迁移后实际恢复到什么精度 |
 | [InfiniGen · OSDI 2024](https://www.usenix.org/conference/osdi24/presentation/lee) | 跨层推测与主机 KV 预取 | 可重叠时间和预取误差 |
 | [ShadowKV · 项目页面](https://bytedance-seed.github.io/ShadowKV/) | GPU 低秩 key、主机 value 与稀疏缓存重建 | 数据选择、迁移与吞吐如何共同优化 |
@@ -233,7 +233,7 @@ $T_{\mathrm{overlap}}$ 只计真正能独立推进的计算。模型尚未表示
 
 ## 11 参考资料
 
-1. [DynamicKV: Predictive and Reversible KV-Cache Precision Allocation for Agentic LLM Inference](https://openreview.net/forum?id=ReOTai8HD3)，ICLR 2027 在审，重点阅读 §4–5。[本地归档](../ICLR2027-UnderReview-DynamicKV/README.md)
+1. [DynamicKV: Predictive and Reversible KV-Cache Precision Allocation for Agentic LLM Inference](https://openreview.net/forum?id=ReOTai8HD3)，ICLR 2027 已录用，重点阅读 §4–5。[本地归档](../ICLR2027-DynamicKV/README.md)
 2. [DynamicKV baseline 索引](../README.md#02-dynamickv-的直接实验-baseline)，包含 KIVI、MiKV、PM-KVQ 的原文与配置说明。
 3. Dean Calver. [Runtime-Certified Bounded-Error Quantized Attention: Per-Head, Per-Step Error Bounds for Compressed KV Caches with Dense FP16 Fallback](https://arxiv.org/abs/2605.20868)，arXiv:2605.20868v1，2026。
 4. Wonbeom Lee et al. [InfiniGen: Efficient Generative Inference of Large Language Models with Dynamic KV Cache Management](https://www.usenix.org/conference/osdi24/presentation/lee)，OSDI 2024。

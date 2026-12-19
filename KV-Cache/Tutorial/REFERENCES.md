@@ -1,6 +1,6 @@
 # KV Cache Lab — References
 
-Numbering matches the tutorial: P01–P22 are papers, W01–W11 are web resources. Titles and author names follow the original sources. Metadata was checked on 2026-12-07. arXiv entries record preprint submission years, and conference entries record the corresponding conference years. DynamicKV is an ICLR 2027 submission under review.
+Numbering matches the tutorial: P01–P22 are papers, W01–W11 are web resources. Titles and author names follow the original sources. Metadata was checked on 2026-12-07. arXiv entries record preprint submission years, and conference entries record the corresponding conference years. DynamicKV was accepted to ICLR 2027 (confirmed by the repository maintainer on 2026-12-19); the archived PDF remains the anonymous review version.
 
 ## [P01] Attention Is All You Need
 
@@ -84,9 +84,9 @@ ICLR 2026 conference paper.
 
 ## [P11] DynamicKV: Predictive and Reversible KV-Cache Precision Allocation for Agentic LLM Inference
 
-Anonymous authors. (2027). **DynamicKV: Predictive and Reversible KV-Cache Precision Allocation for Agentic LLM Inference**. ICLR · under review.
+Anonymous authors. (2027). **DynamicKV: Predictive and Reversible KV-Cache Precision Allocation for Agentic LLM Inference**. ICLR.
 
-ICLR 2027 submission, under double-blind review. 2027 is the submission venue year.
+Accepted to ICLR 2027 (maintainer confirmation on 2026-12-19); the archived PDF remains the anonymous review version.
 
 [Source record](https://openreview.net/forum?id=ReOTai8HD3) · [Original PDF](https://openreview.net/pdf?id=ReOTai8HD3) · Accessed 2026-12-07.
 

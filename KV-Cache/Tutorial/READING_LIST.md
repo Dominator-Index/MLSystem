@@ -110,7 +110,7 @@ Q、K、V、因果掩码和多头注意力的架构基础，是理解 KV Cache �
 
 [原文 PDF](https://proceedings.iclr.cc/paper_files/paper/2026/file/afb8caec018d3c8f6ef8b81fa52386fe-Paper-Conference.pdf) · [归档导读](Papers/03-Quantization/P10-ICLR2026-PM-KVQ/README.md) · DynamicKV 参考文献
 
-### P11 · ICLR2027-UnderReview-DynamicKV
+### P11 · ICLR2027-DynamicKV
 
 **DynamicKV: Predictive and Reversible KV-Cache Precision Allocation for Agentic LLM Inference**
 
@@ -118,7 +118,7 @@ Q、K、V、因果掩码和多头注意力的架构基础，是理解 KV Cache �
 
 **阅读问题：** 恢复精度的信息来自哪里，CPU 容量与传输成本怎么计？
 
-[原文 PDF](https://openreview.net/pdf?id=ReOTai8HD3) · [归档导读](Papers/03-Quantization/P11-ICLR2027-UnderReview-DynamicKV/README.md)
+[原文 PDF](https://openreview.net/pdf?id=ReOTai8HD3) · [归档导读](Papers/03-Quantization/P11-ICLR2027-DynamicKV/README.md)
 
 ### P12 · arXiv2026-QEvict
 

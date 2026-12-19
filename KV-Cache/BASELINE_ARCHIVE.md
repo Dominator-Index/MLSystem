@@ -27,7 +27,7 @@
 | [MiKV](arXiv2024-MiKV/README.md) | 21 | 5,581,757 | `dec91fa435e63c57ee62e52b4a27bbbef55a203020f88ca00d4bfd1351c1fee2` |
 | [PM-KVQ](ICLR2026-PM-KVQ/README.md) | 20 | 844,983 | `a130b21e2b28debfa52f183259c5d977b339c6341f0fa0b818d1977dcf133fbc` |
 
-PDF 位于各目录的 `paper.pdf`，按本次归档约定仅保留在本地。公开仓库同步来源、阅读笔记和校验信息，原文下载链接见各篇 README。
+PDF 位于各目录的 `paper.pdf`，已随阅读笔记提交到 Git。公开仓库同步来源、阅读笔记和校验信息，原文下载链接见各篇 README。
 
 ## 03 可复查记录
 

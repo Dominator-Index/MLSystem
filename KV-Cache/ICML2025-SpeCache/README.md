@@ -41,6 +41,6 @@ SpeCache 在 GPU 保留完整历史的低精度 KV 副本，在 CPU 保存原始
 | SHA-256 | `dce66c8b84578ac2787c86b402d1da64afbfb27676e108a7affd2ae0c76df183` |
 | 检查 | PDF 标识、pdfinfo、首页标题与会议标注通过，无临时下载文件 |
 
-本地机器记录为 `manifest.jsonl` 和 `download_summary.json`。PDF 与 JSON 记录保留在本地，README 和 [BibTeX](citation.bib) 同步到 Git。公开仓库可以通过上方正式版 PDF 链接获取论文。
+本地机器记录为 `manifest.jsonl` 和 `download_summary.json`。JSON 记录保留在本地，PDF、README 和 [BibTeX](citation.bib) 同步到 Git。公开仓库可以通过上方正式版 PDF 链接获取论文。
 
 [返回 KV Cache 索引](../README.md)

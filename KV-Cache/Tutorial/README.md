@@ -24,7 +24,7 @@
 
 第一轮论文顺序为 P01 Transformer、P02 MQA、P03 GQA、P05 PagedAttention、P06 KIVI、P07 MiKV、P10 PM-KVQ、P11 DynamicKV。
 
-完整清单见 [READING_LIST.md](READING_LIST.md)。目录名保留编号、会议或版本、年份和方法名。DynamicKV 标记为 ICLR 2027 在审，HeMeR 标记为 NeurIPS 2026 Oral。
+完整清单见 [READING_LIST.md](READING_LIST.md)。目录名保留编号、会议或版本、年份和方法名。DynamicKV 标记为 ICLR 2027 已录用，HeMeR 标记为 NeurIPS 2026 Oral。
 
 ## 02 · 目录
 
@@ -42,7 +42,7 @@
 - [scripts/sync_library.py](scripts/sync_library.py)：从 CSV 生成导读与网站资料列表
 - `Site`：本机指向交互教程源码目录的软链接
 
-论文 PDF 与原始网页快照仅保存在本地。公共仓库发布原创导读、来源链接、索引及代码。网页快照可能仍需要联网加载图片、脚本与样式。
+论文 PDF、原创导读、来源链接、索引及代码一同提交到公共仓库。原始网页快照仅保存在本地。网页快照可能仍需要联网加载图片、脚本与样式。
 
 ## 03 · 网站与本机布局
 
