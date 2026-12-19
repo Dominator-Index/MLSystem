@@ -31,3 +31,26 @@ DynamicKV 在相关工作中将 PM-KVQ 归为逐步降精度的方法，进而�
 2026-12-08 从 [Tutorial 的 PM-KVQ 归档](../Tutorial/Papers/03-Quantization/P10-ICLR2026-PM-KVQ/README.md) 复用原生 PDF，已核对标题、PDF 格式和 SHA-256。
 
 [返回 baseline 索引](../README.md#02-dynamickv-的直接实验-baseline) · [归档校验](../BASELINE_ARCHIVE.md)
+
+## 05 作为可训练缓存策略的代码基础
+
+官方仓库已克隆到 `/usr/data/PM-KVQ`，本目录通过 [PM-KVQ](PM-KVQ) 软链接访问。检查版本：`c8a2bff80628a3c476c057aa42e13d5e5c55196f`。当前仅完成源码检查，尚未安装运行或实现预测器。
+
+可以复用量化器、校准流程和评测脚本。主要接入位置：
+
+| 部分 | 官方源码位置（相对代码仓库） | 后续用途 |
+|---|---|---|
+| 量化与打包 | `pm_kvq/quantization/quantizer/` | 复用量化、反量化与低比特打包 |
+| 真量化缓存 | `pm_kvq/quantization/methods/pm_kvq/progressive/progressive_quantized_cache.py` | 改成支持按 token 块管理精度的缓存 |
+| 模型接入 | `pm_kvq/quantization/methods/pm_kvq/apply_pmkvq.py` | 接入新缓存与策略 |
+| 注意力实现 | `pm_kvq/quantization/methods/pm_kvq/progressive/progressive_modeling_{llama,qwen2}.py` | 假量化路径；研究如何采集预测器观测 |
+| 评测入口 | `scripts/evaluation.py` | 沿用基线评测流程 |
+
+原实现的历史主体缓存使用每层一个 `n_kv_bits[layer_idx]`，超过层预算后整体降精度；sink 和近期窗口另行处理。它尚不支持每 128 个 token 一块、每块独立选择精度。代码中的量化 `group_size=128` 也不能直接等同于这个 token 分块。
+
+拟增加独立的块级预测器与预算分配策略：对 32K 上下文建立 256 个 token 块，共享预测器参数、分别保存时间状态。GRU 和 SSM 使用相同输入、预测目标和预算规则进行比较。预测器训练时冻结语言模型。
+
+必须明确两项实现边界：
+
+- 原缓存单向降精度，不提供历史高精度恢复。若策略需要重新升精度，须额外保留高精度副本或残差，并计入存储、传输成本；单纯把低比特数值转成高比特不能恢复丢失的信息。
+- 官方具有 fake 和 real 两条路径。假量化可以验证量化对质量的影响，但不能据此报告真实显存节省或速度收益；真量化路径也需要实际测量反量化临时空间、统计采集和预测开销。
