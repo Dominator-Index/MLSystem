@@ -19,6 +19,10 @@ DynamicKV 将历史 KV 状态划分为与存储块对齐的区域，周期性预
 - [三篇 baseline 归档校验](../BASELINE_ARCHIVE.md)：本地 PDF、大小、页数和 SHA-256。
 - [Speculative KV 可行性草案](../Speculative-KV/README.md)：当前 Query 触发恢复、低精度 K 漏报、局部补算、跨层依赖与实验计划。
 
+## 本地实验
+
+- [Figure 1 · AIME24 注意力轨迹](experiments/figure1/README.md)：Qwen3-8B、128-token 区域、最多 32K 输出的观测实验。
+
 ## 来源与校验
 
 - [OpenReview 论文页面](https://openreview.net/forum?id=ReOTai8HD3)
