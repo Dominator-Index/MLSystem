@@ -89,3 +89,13 @@ CUDA_VISIBLE_DEVICES=2 python run.py \
 - 回放时每个窗口检查全部层均被统计，份额合计与 100% 的误差不超过 0.05 个百分点。
 
 两条正式轨迹已启动。完成后归档真实图像与统计，不用示意数据代替实验结果。
+
+## 6. Region 4 局部图
+
+只显示第一条轨迹的 **6K–10K decoded tokens**，纵轴为实际百分比，未平滑或重新归一化；每个点仍是原始 128-token 窗口的统计值。这是事后选择的展示窗口，不用于估计回暖事件的发生频率。
+
+![Region 4 local attention share](figures/region-4-6000-10000.png)
+
+[PDF](figures/region-4-6000-10000.pdf) · [原始点数据](figures/region-4-6000-10000.csv)。同名文件也放在 `results/aime24-I-15/`，方便从实验结果目录打开。
+
+复绘：在本目录激活 `qwen3` 环境后执行 `python plot_region.py`。可用 `--region`、`--start`、`--end` 改变区域和局部范围。
