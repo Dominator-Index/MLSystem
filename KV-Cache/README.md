@@ -74,3 +74,11 @@ KIVI 的标题包含“2bit”，这里仍按 DynamicKV 实际采用的 4/4 配�
 | [AsyncSpade · ICML 2026](ICML2026-AsyncSpade/README.md) | 下一解码步的 Query | 按 token 筛选历史 KV |
 
 更新日期 2026-12-17。
+
+
+## 07 注意力时间建模与可预测性
+
+- [AttentionPredictor · NeurIPS 2025](NeurIPS2025-AttentionPredictor/README.md)：学习注意力二维时间序列，预测下一步 KV 选择并跨 token 预取；含正式 PDF、官方 poster、代码与预训练预测器入口。
+- [TAPPA · ICLR 2026](ICLR2026-TAPPA/README.md)：分析 Query 连续性与 RoPE 对注意力模式的作用，以 q-similarity 指导层级缓存预算和结构剪枝；含正式 PDF、官方 poster 与代码。
+
+两者分别回答“怎样预测”和“哪些模式容易预测”，应作为可训练 KV 时序外挂的直接相关工作阅读。
