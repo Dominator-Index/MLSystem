@@ -4,15 +4,15 @@
 
 ## 图与数据
 
-- [3D 图 PNG](results/figure2_minimal.png) · [PDF](results/figure2_minimal.pdf)
-- [热力图 PNG](results/figure2_heatmap.png) · [PDF](results/figure2_heatmap.pdf)
+- [3D 图 PNG](results/figure2_minimal_post_rope.png) · [PDF](results/figure2_minimal_post_rope.pdf)
+- [热力图 PNG](results/figure2_heatmap_post_rope.png) · [PDF](results/figure2_heatmap_post_rope.pdf)
 - [原始 K/V 数值 NPZ](results/kv_head0.npz) · [统计 CSV](results/statistics.csv)
 - [输入文本](results/input.txt) · [token IDs](results/input_ids.npy) · [运行记录](results/run.md)
 - [最小复现代码](reproduce.py)
 
-![KIVI Figure 2 最小复现](results/figure2_minimal.png)
+![KIVI Figure 2 最小复现](results/figure2_minimal_post_rope.png)
 
-![热力图：横轴 token、纵轴 channel](results/figure2_heatmap.png)
+![热力图：横轴 token、纵轴 channel](results/figure2_heatmap_post_rope.png)
 
 ## 设置
 
@@ -65,3 +65,17 @@ CUDA_VISIBLE_DEVICES=7 OMP_NUM_THREADS=4 HF_HUB_OFFLINE=1 \
 官方可视化参考：`/usr/data/KIVI/vis/vis.ipynb`，源码 commit `876b4d2d08e3b1d5f70d0969c299d8c7c42ddfb6`。
 
 运行日期：2026-12-20。[返回 KIVI](../../README.md)。
+
+## Pre-RoPE / Post-RoPE 对照
+
+同一个模型、输入、层和 head，再执行一次前向，通过 `k_proj` / `v_proj` 的 forward hook 直接取投影结果，得到旋转前的 K/V；旋转后的 K 取自实际缓存。不是对已有图像修改，也不是估计逆旋转。
+
+- [Pre-RoPE 3D PNG](results/figure2_minimal_pre_rope.png) · [PDF](results/figure2_minimal_pre_rope.pdf)
+- [Pre-RoPE 热力图 PNG](results/figure2_heatmap_pre_rope.png) · [PDF](results/figure2_heatmap_pre_rope.pdf)
+- [Pre-RoPE 原始数据](results/kv_head0_pre_rope.npz) · [Pre/Post 核对](results/rope_checks.md)
+
+原来的 3D 与热力图均已加 `_post_rope` 后缀。每个 layer/K/V 的 pre、post 面板使用相同色条范围及 3D 高度范围，方便直接比较；不同 layer/K/V 仍分别定范围。
+
+RoPE 只旋转 Q/K，不作用于 V。因此两套图中的 V 应完全相同。检查还验证 K 的逐 token 向量范数在 FP16 误差范围内保持不变。
+
+![Pre-RoPE 热力图](results/figure2_heatmap_pre_rope.png)
