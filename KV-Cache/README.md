@@ -55,6 +55,8 @@ KIVI 的标题包含“2bit”，这里仍按 DynamicKV 实际采用的 4/4 配�
 
 ## 04 区域压缩与结构化复用
 
+- [EchoKV · NeurIPS 2026](NeurIPS2026-EchoKV/README.md)：保留 anchor 层与部分通道，训练线性网络重建其余 KV；支持从 FullKV 按需转换。
+
 - [AsymKV · NeurIPS 2025](NeurIPS2025-AsymKV/README.md)：局部 Key 合并、Value 求和与基数归一化；包含论文、官方海报、代码入口和中文解读。
 
 - [AMS · NeurIPS 2026](NeurIPS2026-AMS/README.md)
