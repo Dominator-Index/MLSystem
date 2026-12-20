@@ -28,3 +28,7 @@ KIVI 利用 K 与 V 的分布差异，分别采用按通道和按 token 的量�
 2026-12-08 从 [Tutorial 的 KIVI 归档](../Tutorial/Papers/03-Quantization/P06-ICML2024-KIVI/README.md) 复用原生 PDF，已核对标题、PDF 格式和 SHA-256。
 
 [返回 baseline 索引](../README.md#02-dynamickv-的直接实验-baseline) · [归档校验](../BASELINE_ARCHIVE.md)
+
+## 05 最小复现实验
+
+[Figure 2：Llama-2-13B 的 K/V 数值分布](experiments/figure2/README.md)。已完成第 16、31 层 head 0 的单样本前向，保存 3D 图、热力图、原始缓存和可重跑脚本。

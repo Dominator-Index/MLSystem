@@ -1,0 +1,10 @@
+Loading Llama-2-13B from local snapshot...
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:03<00:07,  3.94s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:07<00:03,  3.73s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:09<00:00,  3.12s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:09<00:00,  3.31s/it]
+We detected that you are passing `past_key_values` as a tuple and this is deprecated and will be removed in v4.43. Please use an appropriate `Cache` class (https://huggingface.co/docs/transformers/v4.41.3/en/internal/generation_utils#transformers.Cache)
+tensor,max_abs,max_channel_mean_abs,median_channel_mean_abs,channel_mean_max_over_median
+layer16_K,15.0859375,11.627799987792969,0.6759483218193054,17.20220184326172
+layer16_V,5.58984375,0.6101784706115723,0.32043829560279846,1.9041996002197266
+layer31_K,15.9296875,13.037651062011719,0.6328877210617065,20.60025978088379
+layer31_V,2.34765625,0.7003489136695862,0.43786394596099854,1.5994669198989868
+
+Done: /usr/commondata/public/hf_hub/cc/awesome-exploration-rl/MLSystem/KV-Cache/ICML2024-KIVI/experiments/figure2/results
