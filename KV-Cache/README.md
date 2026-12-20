@@ -86,3 +86,7 @@ KIVI 的标题包含“2bit”，这里仍按 DynamicKV 实际采用的 4/4 配�
 - [TAPPA · ICLR 2026](ICLR2026-TAPPA/README.md)：分析 Query 连续性与 RoPE 对注意力模式的作用，以 q-similarity 指导层级缓存预算和结构剪枝；含正式 PDF、官方 poster 与代码。
 
 两者分别回答“怎样预测”和“哪些模式容易预测”，应作为可训练 KV 时序外挂的直接相关工作阅读。
+
+## 08 多问题复用与任务无关驱逐
+
+- [KVzip · NeurIPS 2025 Oral](NeurIPS2025-KVzip/README.md)：通过上下文复述给 KV 打分，压缩一次后支持不同问题复用；含正式 PDF、方法图、中文解读及代码入口。
