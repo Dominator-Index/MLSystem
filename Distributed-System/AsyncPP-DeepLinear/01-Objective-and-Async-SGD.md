@@ -168,3 +168,72 @@ $$
 第一步先把以上模型研究清楚，不需要 FRESCO 投影或其他优化器。后续将投影作为新的更新规则加入，才可以讨论它改善哪一项、又限制了哪些更新方向。
 
 详细的事件编号、两微批时间表和局部稳定性分析见 [02](02-Event-Model-and-Local-Stability.md)。
+
+## 8. 优先分析的简化模型：采用 Basis Rotation 的 stage-dependent delay
+
+Basis Rotation 正文与附录 E.1 将参数划分到 $K$ 个 stage，并设第 $k$ 个 stage 的延迟为 $K-k$。这提供了一个合理的理论起点：先研究明确的分块延迟 SGD，不必一开始展开全部事件。
+
+为避免 $K$ 与 Key 混淆，也与本项目前文统一，这里仍用 $P$ 表示 stage 数：
+
+$$
+\boxed{\tau_k=P-k,\qquad k=1,\ldots,P.}
+$$
+
+延迟单位是抽象离散更新轮次，不是 GPU 的物理运行时长。最后一层 stage 的延迟为 0，第一层为 $P-1$。
+
+令 $\theta_k$ 是 stage $k$ 内所有权重组成的参数块，$\theta^t=(\theta_1^t,\ldots,\theta_P^t)$。定义标准随机梯度序列
+
+$$
+g_k^s=\nabla_{\theta_k}\ell_s(\theta^s).
+$$
+
+然后每轮用不同年龄的梯度更新不同 stage：
+
+$$
+\boxed{\theta_k^{t+1}=\theta_k^t-\eta g_k^{t-\tau_k}.}
+$$
+
+为使初始化明确，可令所有负时间的参数等于 $\theta^0$；随机 microbatch 序列也应预先定义。第一版直接使用总体梯度，就没有负时间数据或采样噪声的额外问题：
+
+$$
+\boxed{\theta_k^{t+1}=\theta_k^t-\eta\nabla_{\theta_k}\mathcal L(\theta^{t-(P-k)}).}
+$$
+
+**注意这个抽象的具体含义：** stage $k$ 的梯度在完整旧快照 $\theta^{t-\tau_k}$ 上求值，而不仅仅把该 stage 的参数换成旧值。不同 stage 使用不同旧快照。它是一个完整、可独立分析的优化算法；与真实流水线混合版本计算是否一致，需要在后续对照，而不影响先研究该模型。
+
+### 一层一个 stage：可以直接代入 deep linear 梯度
+
+此时 $P=L$、$\theta_k=W_k$。令
+
+$$
+s_k=t-(L-k),\qquad R^s=W_L^s\cdots W_1^s-A.
+$$
+
+总体梯度版本变成
+
+$$
+\boxed{
+W_k^{t+1}=W_k^t-\eta
+(W_L^{s_k}\cdots W_{k+1}^{s_k})^\top
+R^{s_k}
+(W_{k-1}^{s_k}\cdots W_1^{s_k})^\top.
+}
+$$
+
+空乘积为单位矩阵。目标仍然是 $\frac12\|W_L\cdots W_1-A\|_F^2$，没有另外引入 loss。
+
+两层 $f(x)=VUx$ 时，$\tau_U=1$、$\tau_V=0$，于是
+
+$$
+U^{t+1}=U^t-\eta(V^{t-1})^\top(V^{t-1}U^{t-1}-A),
+$$
+
+$$
+V^{t+1}=V^t-\eta(V^tU^t-A)(U^t)^\top.
+$$
+
+两式右端均读取更新轮开始时已有的状态；不要在第二式中提前使用 $U^{t+1}$。这就是可以优先研究的两-stage 确定性 toy。加入白化随机 microbatch 后，将每个总体梯度替换成其对应旧时刻的样本梯度，即得到分 stage 延迟 SGD。
+
+因此后续推进顺序调整为：先研究上述 $\tau_k=P-k$ 模型的稳定性和收敛，再用第 5 节的精确版本公式检查真实 Async PP 与它的差异。不能把第 02 篇中的“所有参数共同延迟 $\tau$”特征根结论直接套到这里，因为本节各 block 的延迟不同。
+
+来源：[Basis Rotation 论文](../ICML2026-BasisRotation/paper.pdf)，正文 stage-dependent delay 段落及附录 E.1 / Theorem E.6。该文分析的是 Adam 类更新；这里借用其延迟设定，将优化器简化为 SGD，并不直接继承其 Adam 收敛定理。

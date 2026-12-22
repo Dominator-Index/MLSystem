@@ -12,3 +12,5 @@
 模型参考：`ISIT2026-Depth` 的标准 deep linear 设定。
 
 运行时参考：`/usr/data/fresco`，通过相邻的 `NeurIPS2026-Fresco/fresco` 软链接访问。
+
+优先起点：第 01 篇第 8 节采用 Basis Rotation 的 stage-dependent delay，设第 k 个 stage 的延迟为 P−k，先分析分块延迟 SGD；第 02 篇的事件模型用于后续核对真实流水线语义。
