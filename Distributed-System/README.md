@@ -10,3 +10,7 @@
 - [ICLR2027-Dobb](ICLR2027-Dobb/README.md)：分片内的块对角特征基预条件；会议状态待核实。
 
 - [ICLR2027-Loop-PP](ICLR2027-Loop-PP/README.md)：共享层重复执行的流水线调度与通信。
+
+## 理论研究
+
+- [AsyncPP-DeepLinear](AsyncPP-DeepLinear/README.md)：标准深线性网络上的异步流水线建模；目标函数、Async SGD 版本语义与稳定性 formulation。

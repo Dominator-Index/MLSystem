@@ -6,4 +6,4 @@
 
 ## 理论建模草案
 
-- [11 · Deep Linear Network 上的 Async PP formulation](11-AsyncPP-DeepLinear-Formulation.md)：事件与参数版本、精确异步梯度、局部稳定性模型、FRESCO 投影及 toy 设计。当前为理论草案，尚未实现实验。
+- [Deep Linear Network 上的 Async PP 理论项目](../AsyncPP-DeepLinear/README.md)：事件与参数版本、精确异步梯度、局部稳定性模型、FRESCO 投影及 toy 设计。当前为理论草案，尚未实现实验。

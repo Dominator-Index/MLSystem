@@ -1,4 +1,4 @@
-# 11 · Deep Linear Network 上的 Async Pipeline Parallelism：理论问题如何定义
+# 02 · Deep Linear Network 上的 Async Pipeline Parallelism：理论问题如何定义
 
 本文是理论 formulation 草案，不是已完成的收敛定理。借用 ISIT/TIT 的标准 deep linear network、白化输入和平方损失设定；研究对象是 **异步流水线产生的跨层参数版本混用**，不预先限定为 Hessian 谱分叉问题。
 
@@ -364,7 +364,7 @@ $$
 ## 12. 与现有材料的关系
 
 - 标准 deep linear 设定：`ISIT2026-Depth/README.md`、`code/model_linear.py` 与 `TIT/templateArxiv.tex`。沿用模型，不把同步训练下的轨迹性质直接迁移到异步轨迹。
-- 本目录已有 [前向/反向问题笔记](01-Fresco-Forward-Backward.md) 与 [流水线深度笔记](02-Fresco-Pipeline-Depth.md)。本草案以显式参数版本为准，避免把“旧快照梯度”“当前梯度”和“合法链式法则计算”混成一个判断。
-- FRESCO 正文：[paper.pdf](paper.pdf)。理论理想的精确投影和代码中的截断谱摘要应分别标注。
+- Fresco 目录已有 [前向/反向问题笔记](../NeurIPS2026-Fresco/01-Fresco-Forward-Backward.md) 与 [流水线深度笔记](../NeurIPS2026-Fresco/02-Fresco-Pipeline-Depth.md)。本草案以显式参数版本为准，避免把“旧快照梯度”“当前梯度”和“合法链式法则计算”混成一个判断。
+- FRESCO 正文：[paper.pdf](../NeurIPS2026-Fresco/paper.pdf)。理论理想的精确投影和代码中的截断谱摘要应分别标注。
 
 编写日期：2026-12-22。
